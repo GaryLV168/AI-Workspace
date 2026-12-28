@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>高速光芯片 · 网页动态视觉</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #02040b; color: #edf9ff; font-family: Inter, "PingFang SC", system-ui, sans-serif; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    .hero { position: relative; width: 100%; min-height: 100%; display: grid; place-items: center; isolation: isolate; }
+    .motion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+    .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(2,4,11,.74), rgba(2,4,11,.1) 52%, rgba(2,4,11,.34)); pointer-events: none; }
+    .content { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    .eyebrow { margin: 0 0 20px; color: #72eaff; font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(48px, 7vw, 98px); line-height: .98; letter-spacing: -.055em; text-wrap: balance; }
+    p { max-width: 560px; margin: 28px 0 0; color: rgba(225,243,255,.72); font-size: clamp(16px, 1.6vw, 21px); line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } .hero { background: #05101d url("photonic-chip-hero.svg") center/cover no-repeat; } }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <img class="motion" src="photonic-chip-hero.svg" alt="蓝紫光脉冲在高速光芯片内流动" />
+    <div class="shade"></div>
+    <section class="content">
+      <p class="eyebrow">Photonic Computing · 1.6 Tb/s</p>
+      <h1>让光，成为<br />计算的速度。</h1>
+      <p>以纳米级光子通道突破数据传输瓶颈，为下一代 AI 算力提供更高带宽、更低延迟与更优能效。</p>
+    </section>
+  </main>
+</body>
+</html>

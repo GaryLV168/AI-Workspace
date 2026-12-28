@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的工作台 · NocoBase</title><link rel="stylesheet" href="/desk.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23145438'/%3E%3Cpath d='M10 10h8v8h-8zm12 0h8v8h-8zM10 22h8v8h-8zm12 0h8v8h-8z' fill='white'/%3E%3C/svg%3E"></head>
+<body>
+<div id="login" hidden>
+ <div class="welcome">
+  <div class="intro"><div class="brand"><span class="logo"></span>个人工作台</div><h1>我的工作台</h1><p>从今天的待办，到每一个项目的交付。</p>
+  <div class="previewTiles"><span>工作总览</span><span>项目推进</span><span>资料管理</span><span>成果复盘</span></div></div>
+  <form id="signin"><h2>登录工作台</h2><p class="sub">NocoBase · 本机私有工作空间</p>
+   <label>用户名<input required name="account" autocomplete="username" value="owner"></label>
+   <label>密码<input name="password" type="password" autocomplete="current-password" required placeholder="请输入密码"></label>
+   <p id="authErr" role="alert"></p><button class="primary">登 录</button>
+   <button type="button" data-action="demo" class="text">先用示例数据体验大屏 →</button>
+   <small>初始账号见安装目录下的 private / 首次登录.txt</small>
+  </form>
+ </div>
+</div>
+<div id="desk" hidden><header id="top"></header><main id="main"></main><footer id="footer"></footer></div>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script src="/desk.js"></script></body></html>

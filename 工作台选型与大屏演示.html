@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人工作台 · GitHub 选型与大屏演示</title>
+<style>
+:root{--ink:#173931;--muted:#546c65;--accent:#11644d;--mint:#e4f4ea;--teal:#0c756f;--violet:#73509a;--gold:#906113;--line:#dce6df;--paper:#fff;--wash:#f3f6f2;--quiet:#f7f9f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--wash);font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{border:none;background:none;padding:0}button,select,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #bc7613;outline-offset:3px}a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#072f20}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,34px);line-height:1.3;letter-spacing:-.03em}
+h2{font-size:20px;line-height:1.4}h3{font-size:15px}
+small,.muted{color:var(--muted);font-size:13px}
+.wrap{width:min(1320px,94%);margin:auto}
+header{background:#123b31;color:white}
+.flex,.mast,.intro,.tools,.row{display:flex;align-items:center;gap:12px}
+.mast,.intro,.row{justify-content:space-between}
+.mast{min-height:68px}
+.logo{display:grid;grid-template-columns:repeat(2,11px);gap:3px;transform:rotate(-6deg)}
+.logo i{display:block;height:11px;border-radius:2px;background:#abda76}.logo i:nth-child(2){background:#55c2ab}.logo i:nth-child(3){background:#c7afe6}.logo i:last-child{background:#f6ce71}
+.brand{font-size:17px;font-weight:650;letter-spacing:.04em}
+header nav{display:flex;gap:4px;background:#0b2f26;padding:4px;border-radius:8px}
+nav button{font-weight:600;color:#d4e5d9;border-radius:5px;font-size:14px;padding:8px 22px;min-height:40px}
+nav [aria-pressed=true]{background:#f6fbf5;color:#123b31}
+nav button:hover:not([aria-pressed=true]){background:#1e493e}
+.intro{padding:28px 0 20px;flex-wrap:wrap;align-items:flex-end}
+.intro p{margin-top:8px;color:var(--muted);font-size:14px}
+.key{color:var(--accent);font-weight:bold}
+.tools{gap:8px;flex-wrap:wrap}
+select,.pill{font-size:14px;background:var(--paper);padding:8px 12px;border:1px solid #c8d6cc;border-radius:6px;min-height:42px}
+.pill:hover,select:hover{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{font-weight:500;color:var(--muted);font-size:13px;background:var(--quiet)}
+td,th{padding:10px 6px;text-align:center;white-space:nowrap}
+td:first-child,th:first-child{padding-left:16px;text-align:left}
+td:last-child,th:last-child{padding-right:16px}
+td:nth-child(2),th:nth-child(2){text-align:right;padding-right:14px}
+td{border-top:1px solid #e9eeea}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--quiet)}
+tbody tr.chosen{background:#f0f8f3;box-shadow:inset 4px 0 var(--accent)}
+td button{display:flex;align-items:center;gap:10px;text-align:left;font-weight:650;min-height:32px;width:100%;font-size:15px}
+.num{min-width:22px;font-size:12px;color:var(--muted);font-weight:500}
+.chosen .num,.chosen button{color:var(--accent)}
+.score{display:inline-grid;place-items:center;width:30px;height:28px;border-radius:5px;font-weight:600;font-size:14px}
+.s5{background:#14654f;color:white}.s4{background:#cce9d6;color:#18513c}.s3{background:#ecf1ed;color:#3d564a}.s2{background:#f9ebcf;color:#805a16}
+.total{font-size:17px;color:var(--accent)}
+.hint{font-size:13px;padding:12px 18px;color:var(--muted);border-top:1px solid var(--line)}
+.detail{padding:22px 24px;box-shadow:inset 0 4px var(--accent)}
+.detail h2{font-size:27px;letter-spacing:-.03em}
+.detail h3{margin:16px 0 4px;color:var(--accent);font-size:14px}
+.detail p{font-size:14px;line-height:1.75}
+.detail .why{font-weight:600;font-size:16px;margin-top:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.detail .label{font-size:13px;background:var(--mint);color:var(--accent);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.links{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:14px}
+.links a:first-child{font-weight:600}
+footer{padding:18px 0 28px;font-size:13px;line-height:1.8;color:var(--muted)}
+[hidden]{display:none!important}
+.demo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.demo .panel{padding:18px 22px;--tone:var(--accent)}
+.demo .panel:nth-child(2){--tone:var(--teal)}
+.demo .panel:nth-child(3){--tone:var(--violet)}
+.demo .panel:nth-child(4){--tone:var(--gold)}
+.demo h2{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--tone)}
+.demo h2:before{content:"";width:5px;height:20px;background:var(--tone);border-radius:2px}
+.metrics{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 0 16px;border-bottom:1px solid var(--line)}
+.metric{flex:1;min-width:0}
+.metric b{display:block;font-size:26px;font-weight:600;line-height:1.3}
+.line{min-height:42px;display:flex;align-items:center;gap:10px;font-size:14px;justify-content:space-between}
+.line+.line{border-top:1px solid #edf1ed}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;flex-shrink:0}
+.task{cursor:pointer}.task span,.file span{flex:1;overflow-wrap:anywhere}
+.task input:checked + span{text-decoration:line-through;color:var(--muted)}
+.project{display:grid;width:100%;grid-template-columns:1.4fr 1fr 46px 60px 64px;gap:10px;text-align:left;align-items:center;padding:10px 6px;font-size:14px;min-height:46px;border-radius:4px}
+.project:hover{background:var(--quiet)}.project[aria-pressed=true]{background:#e7f4ef;color:var(--teal);font-weight:600}
+.project .track{height:8px;background:#e7ede8;border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--tone);border-radius:6px}
+.project.head{color:var(--muted);font-size:13px;min-height:36px;padding-bottom:4px}
+.tag{font-size:12px;text-align:center;padding:2px 6px;border-radius:4px;color:var(--teal);background:#e1f4ee}.warn{color:#924922;background:#fceddb}
+.projectlist{margin-top:4px}
+.note{background:var(--quiet);padding:10px 12px;border-radius:6px;font-size:14px;margin-top:10px;line-height:1.65}
+.note b{color:var(--tone);margin-right:8px}
+.file i{font-style:normal;font-weight:600;background:#f3eff8;color:var(--tone);text-align:center;min-width:48px;line-height:24px;font-size:11px;border-radius:4px}
+.files,.tasks{margin-top:4px}
+.file em{color:var(--muted);font-size:13px;font-style:normal;min-width:44px;text-align:right}
+.review{display:flex;gap:24px;align-items:center;margin-top:12px}
+.review strong{font-size:15px}
+.ring{width:98px;height:98px;display:grid;place-items:center;flex-shrink:0;background:conic-gradient(#b38023 var(--progress),#f4ebd7 0);border-radius:50%}
+.ring b{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:white;font-size:22px}
+.review p{font-size:14px;line-height:1.9}
+.review .next{color:var(--muted)}
+@media(max-width:1130px){
+ .grid:not(.demo){grid-template-columns:1fr}
+ .detail{padding:20px}
+ .demo{gap:12px}
+ .demo .panel{padding:16px}
+ .project{grid-template-columns:1.5fr 1fr 38px 46px 54px;gap:6px}
+}
+@media(max-width:930px){.demo{grid-template-columns:1fr}.wrap{width:94%}}
+@media(max-width:730px){
+ .brand{font-size:15px;gap:8px}
+ nav button{padding:6px 10px;font-size:13px}
+ .intro{padding:20px 0 14px}.intro p{font-size:13px}
+ .axis,td.axis,th.axis{display:none}
+ td,th{padding:6px 3px}td:first-child,th:first-child{padding-left:10px}
+ td:nth-child(2),th:nth-child(2){padding-right:6px}
+ td button{gap:4px;font-size:14px}
+ .smallScores{display:flex;justify-content:space-between;gap:6px;margin-top:14px}
+ .smallScores span{text-align:center;font-size:12px;display:grid;justify-items:center;gap:4px}
+ .demo .panel{padding:14px}
+ .line{gap:6px;padding:6px 0}
+ .metric b{font-size:22px}.metric small{font-size:12px}
+ .metrics{gap:4px}.review{gap:14px}.ring{width:76px;height:76px}.ring b{width:62px;height:62px;font-size:17px}
+ .project{grid-template-columns:1.5fr 1fr 36px 44px 50px;gap:4px;padding:8px 0;font-size:13px}
+ .tag{padding:2px 4px}.file em{display:none}
+ .demo h2{font-size:17px}.line small{max-width:35%}
+ .mast{gap:4px}.logo{grid-template-columns:repeat(2,8px)}.logo i{height:8px}
+}
+@media(min-width:731px){.smallScores{display:none}}
+@media(max-width:390px){.brand{font-size:14px}.logo{display:none}.project{grid-template-columns:1.4fr 1fr 36px 50px}.date{display:none}.detail{padding:16px}.demo .panel{padding:12px}.demo .row small{max-width:52%;text-align:right}.tools{gap:5px}select,.pill{font-size:13px;padding:7px 8px}}
+@media(max-width:390px){
+ .metric b{font-size:18px;white-space:nowrap}
+ .demo .row small{font-size:12px;max-width:59%}
+}
+@media(min-width:931px) and (max-height:930px){
+ #example .intro{padding:18px 0 14px}
+ #example .intro p{margin-top:4px}
+ .demo{gap:14px}
+ .demo .panel{padding:14px 18px}
+ .demo .line{min-height:38px}
+ .demo .metrics{padding:10px 0 12px}
+ .demo .project{min-height:40px;padding-top:7px;padding-bottom:7px}
+ .demo .note{padding:8px 10px;margin-top:8px}
+}
+@media(min-width:931px) and (max-height:810px){
+ #example .intro{padding:12px 0}
+ #example h1{font-size:26px}
+ .demo .line{min-height:33px}
+ .demo .project{min-height:33px;padding-top:5px;padding-bottom:5px}
+ .demo .metrics{padding:6px 0}
+ .demo .panel{padding:12px 16px}
+ .demo .review{margin-top:8px}
+ .demo .ring{height:78px;width:78px}
+ .demo .ring b{height:62px;width:62px;font-size:18px}
+ .demo .note{padding:6px 8px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="mast wrap">
+<div class="brand flex"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 个人工作台</div>
+<nav aria-label="页面切换"><button id="toList" aria-controls="list" aria-pressed="true">选型对比</button><button id="toDemo" aria-controls="example" aria-pressed="false">大屏演示</button></nav>
+</div></header>
+<main class="wrap">
+<section id="list">
+<div class="intro">
+<div><h1>10 款高 Star 工作台对比</h1>
+<p>想按图搭建，先看 <span class="key">NocoBase 2</span>。想直接管理项目和复盘，先试 <span class="key">Leantime</span>。</p></div>
+<div class="tools"><label for="order" class="muted">排序方式</label>
+<select id="order"><option value="rank">综合推荐</option><option value="stars">Star 从高到低</option><option value="4">同屏能力优先</option><option value="3">复盘优先</option><option value="cost">上手难度从低到高</option></select></div></div>
+<div class="grid">
+<div class="panel">
+<table aria-label="GitHub 工作台相似度，每项五分">
+<thead><tr><th>推荐位次 / 软件</th><th>★ Star</th><th class="axis">总览</th><th class="axis">项目</th><th class="axis">资料</th><th class="axis">复盘</th><th class="axis">同屏</th><th>相似度</th></tr></thead>
+<tbody id="products"></tbody></table>
+<p class="hint">点选软件查看优缺点和试用步骤。每项最高 5 分，合计 25 分，分数越高越贴近参考图。</p></div>
+<aside class="panel detail" id="detail" tabindex="-1" aria-live="polite"></aside>
+</div>
+<footer>GitHub 公开仓库 Star 快照 · 2026-12-28　|　从超过 1 万 Star 的候选中按适配度筛选，同分时优先推荐 Star 更多的仓库。<br>评分依据为官方文档和配置后的预期效果，未逐款部署实测。5 分表示高度贴合，4 分表示大部分可实现，3 分表示部分覆盖，2 分表示关键能力受限，1 分表示缺口较大。上手难度按启动日常管理估计，精确复刻布局另计。</footer>
+</section>
+<section id="example" hidden>
+<div class="intro">
+<div><h1>我的项目工作台</h1><p>演示数据 · 12 月第 4 周　点击项目筛选资料和成果，勾选待办查看进度变化。</p></div>
+<div class="tools">
+<select id="scope" aria-label="项目范围"><option value="-1">全部项目</option></select>
+<button class="pill" id="reset">重置示例</button></div>
+</div>
+<div class="grid demo">
+<section class="panel"><div class="row"><h2>工作总览</h2><small id="scopeName"></small></div>
+<div class="metrics" id="summary" aria-live="polite"></div><div class="tasks" id="tasks"></div></section>
+<section class="panel"><div class="row"><h2>项目推进</h2><small>再点一次取消筛选</small></div>
+<div class="project head"><span>项目名称</span><span>任务进度</span><span></span><span class="date">截止</span><span style="text-align:center">状态</span></div>
+<div id="projectlist"></div><div class="note" id="milestone"></div></section>
+<section class="panel"><div class="row"><h2>资料管理</h2><small id="fileCount"></small></div>
+<div id="files" class="files"></div></section>
+<section class="panel"><div class="row"><h2>成果复盘</h2><small>本月已验收的交付物</small></div>
+<div id="outcome" aria-live="polite"></div></section>
+</div>
+<footer>任务完成率按已完成任务数 ÷ 任务总数计算。成果达成率按已验收成果数 ÷ 计划成果数计算。完成待办不会自动增加验收数。<br>本页仅用于体验布局和联动，文件为示例条目。未接入任何产品或真实项目，刷新后恢复初始数据。</footer>
+</section></main>
+<script>
+"use strict";
+const apps = [
+ {
+  "rank": 1,
+  "name": "NocoBase 2",
+  "tag": "按图搭建",
+  "cost": "中",
+  "scores": [
+   5,
+   5,
+   4,
+   4,
+   5
+  ],
+  "title": "最适合按截图搭一页工作台",
+  "plus": "官方项目模板覆盖任务、里程碑、延期提醒和项目看板。文件表可以独立管理资料，图表能跟随筛选条件更新。",
+  "minus": "模板的工时、成本与交付物归档仍列在规划中。要补成果表、复盘字段和筛选规则，精细的交互可能要写少量 JS。",
+  "step": "选 2.0 分支，用 PostgreSQL 16 新建空实例。还原模板会覆盖已有数据。导入后切换到自己的附件存储，再测试上传及下载。",
+  "sources": {
+   "项目模板": "https://nocode.nocobase.com/cn/solutions/all-in-one/project",
+   "安装说明": "https://nocode.docs.nocobase.com/cn/solution/all-in-one/installation",
+   "联动看板": "https://nocode.docs.nocobase.com/building-tips/operations-dashboard",
+   "文件管理": "https://nocode.docs.nocobase.com/data-sources/file-manager"
+  },
+  "stars": 25421,
+  "url": "https://github.com/nocobase/nocobase/tree/2.0"
+ },
+ {
+  "rank": 2,
+  "name": "Leantime",
+  "tag": "现成工作台",
+  "cost": "低",
+  "scores": [
+   5,
+   5,
+   4,
+   5,
+   3
+  ],
+  "title": "最适合今天就开始做项目复盘",
+  "plus": "核心版提供个人工作台、里程碑、项目文件库、工时、目标和回顾板。一个项目结束时，可以直接讨论经验和改进项。",
+  "minus": "个人工作台、项目报告和回顾板分布在不同页面。若要求四区同屏，首页还需要定制。",
+  "step": "选一个进行中的项目，建里程碑、挂附件、记一次工时，再做一次回顾。检查下周能否找到待跟进的改进项。",
+  "sources": {
+   "核心功能对照": "https://docs.leantime.io/getting-started/compare-open-source-and-cloud/",
+   "项目文件库": "https://docs.leantime.io/using-leantime/files/",
+   "我的工作": "https://docs.leantime.io/using-leantime/my-work-dashboard/"
+  },
+  "stars": 12271,
+  "url": "https://github.com/Leantime/leantime"
+ },
+ {
+  "rank": 3,
+  "name": "AppFlowy",
+  "tag": "项目与笔记",
+  "cost": "低",
+  "scores": [
+   4,
+   5,
+   4,
+   4,
+   4
+  ],
+  "title": "适合把项目进度写进个人知识库",
+  "plus": "项目进度模板会汇总关联任务的完成率。项目页可放进度、过程笔记和总结，还能组合多库视图。",
+  "minus": "云端个人免费版列出 1 张图表、100 MB 存储和单文件上限 7 MB。自托管的仪表盘要核对服务端版本。",
+  "step": "复制项目进度模板，再建一张交付物表，按项目关联。先用常见尺寸的 PDF 测试上传，再决定文件是否放在外部。",
+  "sources": {
+   "进度模板": "https://appflowy.com/templates/project-progress-tracker",
+   "版本与额度": "https://appflowy.com/pricing",
+   "仪表盘更新": "https://appflowy.com/what-is-new"
+  },
+  "stars": 81002,
+  "url": "https://github.com/AppFlowy-IO/AppFlowy"
+ },
+ {
+  "rank": 4,
+  "name": "OpenProject",
+  "tag": "排期与协作",
+  "cost": "中",
+  "scores": [
+   5,
+   5,
+   4,
+   4,
+   3
+  ],
+  "title": "适合同时跟进多个有明确期限的项目",
+  "plus": "个人页跨项目集中待办和工时，项目页能配置状态、文档、里程碑和工作包图表。",
+  "minus": "个人页和项目仪表盘的统计范围不同。要集中展示所有项目的成果分类和复盘记录，需要设计额外的字段或报表。",
+  "step": "先配置“我的页面”，再建项目仪表盘。用两个项目试一下跨项目任务筛选和文档查找。",
+  "sources": {
+   "个人工作台": "https://www.openproject.org/docs/getting-started/my-page/",
+   "项目组件": "https://www.openproject.org/docs/user-guide/projects/project-home/project-widgets/"
+  },
+  "stars": 18631,
+  "url": "https://github.com/opf/openproject"
+ },
+ {
+  "rank": 5,
+  "name": "ERPNext",
+  "tag": "工时与成本",
+  "cost": "高",
+  "scores": [
+   4,
+   5,
+   4,
+   4,
+   3
+  ],
+  "title": "适合要核算投入和交付成本的团队",
+  "plus": "项目进度可按任务完成情况、进度或权重计算。工时、报表、文件管理和工作区图表能放在一个系统中。",
+  "minus": "要配置较多业务对象和权限。做个人项目时，维护成本较高，定性总结仍要设计模板。",
+  "step": "用一个小项目测试任务权重、计时单和附件。只在确实需要核算成本时，再引入更多财务模块。",
+  "sources": {
+   "进度算法": "https://docs.frappe.io/erpnext/project",
+   "工时报表": "https://docs.frappe.io/erpnext/project-reports",
+   "工作区": "https://docs.frappe.io/framework/user/en/desk/navigation/workspace",
+   "文件管理": "https://docs.frappe.io/framework/user/en/desk/attachments"
+  },
+  "stars": 42551,
+  "url": "https://github.com/frappe/erpnext"
+ },
+ {
+  "rank": 6,
+  "name": "Grist",
+  "tag": "表格联动",
+  "cost": "中",
+  "scores": [
+   4,
+   4,
+   3,
+   4,
+   5
+  ],
+  "title": "适合从 Excel 迁移，自己定义统计口径",
+  "plus": "同页可以排布表格、卡片和图表。点击某个项目，关联任务与图表可以同步筛选。支持附件列。",
+  "minus": "项目里程碑、逾期规则和复盘逻辑要用关联列与公式搭建。附件列不等于完整的文件目录。",
+  "step": "先导入项目和任务两张表，用引用列关联，做一个选中项目就跟着更新的环形图或饼图。",
+  "sources": {
+   "组件联动": "https://support.getgrist.com/linking-widgets/",
+   "项目模板": "https://www.getgrist.com/project-management/",
+   "字段类型": "https://support.getgrist.com/col-types/"
+  },
+  "stars": 12261,
+  "url": "https://github.com/gristlabs/grist-core"
+ },
+ {
+  "rank": 7,
+  "name": "NocoDB",
+  "tag": "多表管理",
+  "cost": "中",
+  "scores": [
+   4,
+   4,
+   4,
+   3,
+   4
+  ],
+  "title": "适合用关联表做项目台账",
+  "plus": "可以把资料、任务、成果做成关联记录，配合附件字段及 Classic Apps 的数字、图表和列表组件。",
+  "minus": "社区版含 2 个 Classic Apps，每个最多 2 页，部分能力收费。单独的 Dashboards 测试版另有套餐限制。",
+  "step": "先在 Classic Apps 里建一页仪表盘和一页详情页，再确认目标图表能否在所选版本里使用。",
+  "sources": {
+   "版本限制": "https://nocodb.com/docs/classic-apps",
+   "仪表盘布局": "https://nocodb.com/docs/classic-apps/layouts/dashboard",
+   "附件": "https://nocodb.com/docs/product/tables/fields/field-types/custom-types/attachment",
+   "独立仪表盘": "https://nocodb.com/docs/product/dashboards"
+  },
+  "stars": 65859,
+  "url": "https://github.com/nocodb/nocodb"
+ },
+ {
+  "rank": 8,
+  "name": "Teable",
+  "tag": "任务统计",
+  "cost": "中",
+  "scores": [
+   4,
+   4,
+   4,
+   3,
+   4
+  ],
+  "title": "适合已有任务清单，想快速看进度",
+  "plus": "官方任务跟踪模板包含进度分布、工作量和逾期情况。附件字段适合把文件挂到任务上。",
+  "minus": "独立自托管版不含 App Builder。要用模板里的大屏应用，应先核对云端或完整自托管方案。",
+  "step": "先复制 Task Tracker，加入资料和验收字段，再试一次跨项目汇总和按月筛选。",
+  "sources": {
+   "任务模板": "https://teable.ai/templates/task-tracker",
+   "套餐说明": "https://teable.ai/pricing",
+   "部署版本": "https://github.com/teableio/teable#self-hosting"
+  },
+  "stars": 22139,
+  "url": "https://github.com/teableio/teable"
+ },
+ {
+  "rank": 9,
+  "name": "Plane",
+  "tag": "研发迭代",
+  "cost": "低",
+  "scores": [
+   4,
+   5,
+   3,
+   4,
+   2
+  ],
+  "title": "适合围绕需求和迭代做交付",
+  "plus": "工作项、周期、模块和项目文档配合紧密。周期进度和燃尽图适合检查本轮计划完成得怎样。",
+  "minus": "官方将自定义仪表盘标为 Pro，部分表格和进度组件需要 Business。集中资料库还要另做组织。",
+  "step": "用一个迭代周期测试需求、文档和燃尽图。如果确实需要跨项目大屏，先核对所需组件的套餐。",
+  "sources": {
+   "开源功能": "https://plane.so/open-source",
+   "周期进度": "https://docs.plane.so/core-concepts/cycles",
+   "仪表盘版本": "https://docs.plane.so/dashboards"
+  },
+  "stars": 64745,
+  "url": "https://github.com/makeplane/plane"
+ },
+ {
+  "rank": 10,
+  "name": "AFFiNE",
+  "tag": "文档与白板",
+  "cost": "低",
+  "scores": [
+   3,
+   3,
+   4,
+   4,
+   3
+  ],
+  "title": "适合研究、设计和内容创作复盘",
+  "plus": "文档和白板可放在一起，配合数据库与看板梳理里程碑、素材、决策和复盘结论。",
+  "minus": "项目组合的进度、工时和月度目标达成率要额外整理。需要自动统计时，先验证能否减少手工维护。",
+  "step": "从项目规划模板起步，把一次项目会议的资料、决策与待办放到同一白板，观察日常维护负担。",
+  "sources": {
+   "项目模板": "https://affine.pro/templates/category-project-planning",
+   "跟踪示例": "https://affine.pro/templates/freelance-client-assignment-tracker"
+  },
+  "stars": 83385,
+  "url": "https://github.com/toeverything/AFFiNE"
+ }
+];
+const el = id => document.getElementById(id);
+const labels = ["总览","项目","资料","复盘","同屏"];
+const score = n => '<b class="score s'+n+'">'+n+'</b>';
+const sum = arr => arr.reduce((a,b)=>a+b,0);
+const link = (url,label) => '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
+function showDetail(app, scroll){
+  document.querySelectorAll("#products tr").forEach(row=>{
+    const active=Number(row.dataset.rank)===app.rank;
+    row.classList.toggle("chosen",active);
+    row.querySelector("button").setAttribute("aria-pressed", String(active));
+  });
+  const aside=el("detail");
+  aside.innerHTML='<div class="row"><h2>'+app.name+'</h2><span class="label">上手难度 · '+app.cost+'</span></div>'+
+    '<div class="smallScores">'+app.scores.map((s,i)=>'<span>'+score(s)+labels[i]+'</span>').join("")+'</div>'+
+    '<p class="why">'+app.title+'</p><h3>优势</h3><p>'+app.plus+'</p><h3>限制</h3><p>'+app.minus+'</p>'+
+    '<h3>建议如何试用</h3><p>'+app.step+'</p><div class="links">'+link(app.url,"GitHub")+
+    Object.entries(app.sources).map(([key,url])=>link(url,key)).join("")+'</div>';
+  if(scroll && matchMedia("(max-width:1130px)").matches){aside.focus({preventScroll:true});aside.scrollIntoView({block:"start"});}
+}
+function fillTable(){
+  const key=el("order").value;
+  const value=o=>key==="rank"?o.rank:key==="stars"?-o.stars:key==="cost"?"低中高".indexOf(o.cost):-o.scores[Number(key)];
+  const items=[...apps].sort((a,b)=>value(a)-value(b)||a.rank-b.rank);
+  el("products").innerHTML=items.map(o=>'<tr data-rank="'+o.rank+'"><td><button aria-controls="detail"><span class="num">'+String(o.rank).padStart(2,"0")+'</span>'+o.name+'</button></td>'+
+   '<td>'+o.stars.toLocaleString("en-US")+'</td>'+o.scores.map(s=>'<td class="axis">'+score(s)+'</td>').join("")+
+   '<td><b class="total">'+sum(o.scores)+'</b><small> /25</small></td></tr>').join("");
+  showDetail(items[0],false);
+}
+el("products").onclick=e=>{
+ const row=e.target.closest("tr");
+ if(row)showDetail(apps[Number(row.dataset.rank)-1],true);
+};
+el("order").onchange=fillTable;
+function showPage(demo){
+ el("example").hidden=!demo;
+ el("list").hidden=demo;
+ el("toList").setAttribute("aria-pressed",String(!demo));
+ el("toDemo").setAttribute("aria-pressed",String(demo));
+}
+el("toList").onclick=()=>showPage(false);
+el("toDemo").onclick=()=>showPage(true);
+fillTable();
+
+const projects=[
+ {name:"产品体验优化",phase:"交互评审",due:"12/28",done:7,total:10,tasks:["复核注册流程原型","汇总试用问题"],hours:16.5,goal:3,accepted:["交互原型","走查报告"],next:"邀请两位新用户走完注册流程。",files:[["PDF","注册流程走查报告","12/25"],["PPTX","原型评审材料","12/23"]]},
+ {name:"用户调研",phase:"访谈整理",due:"12/29",done:4,total:8,tasks:["完成访谈纪要"],hours:9,goal:2,accepted:["访谈提纲"],next:"补充首次使用者样本再汇总结论。",files:[["DOCX","用户访谈提纲","12/24"],["XLSX","样本分组表","12/22"]]},
+ {name:"知识库迁移",phase:"权限确认",due:"12/30",done:3,total:8,tasks:["确认共享目录权限"],hours:6,goal:2,accepted:["迁移清单"],next:"先验证只读权限，再迁移正式资料。",blocked:true,files:[["XLSX","目录迁移清单","12/24"]]},
+ {name:"季度数据分析",phase:"报告归档",due:"12/23",done:6,total:6,tasks:[],hours:11,goal:2,accepted:["指标定义表","季度报告"],next:"下季度沿用已确认的指标定义。",files:[["PDF","季度分析报告","12/23"],["XLSX","指标定义表","12/21"]]}
+];
+const checked=new Set();
+const doneCount=p=>p.done+p.tasks.filter(t=>checked.has(t)).length;
+const pct=(n,d)=>Math.round(n/d*100)+"%";
+const metrics=items=>items.map(([n,name])=>'<div class="metric"><small>'+name+'</small><b>'+n+'</b></div>').join("");
+projects.forEach((p,i)=>el("scope").add(new Option(p.name,String(i))));
+function draw(){
+ const index=Number(el("scope").value);
+ const list=index===-1?projects:[projects[index]];
+ const todays=list.flatMap(p=>p.tasks.map(t=>[t,p.name]));
+ const done=sum(list.map(doneCount)),total=sum(list.map(p=>p.total));
+ const count=todays.filter(([t])=>!checked.has(t)).length;
+ el("scopeName").textContent=index===-1?"全部项目":list[0].name;
+ el("summary").innerHTML=metrics([[count,"今日待办"],[done+" / "+total,"已完成任务"],[pct(done,total),"任务完成率"],[sum(list.map(p=>p.hours))+" h","本月投入"]]);
+ el("tasks").innerHTML=todays.map(([t,p])=>'<label class="line task"><input type="checkbox" '+(checked.has(t)?"checked":"")+' value="'+t+'"><span>'+t+'</span><small>'+p+'</small></label>').join("")||'<p class="note">所有工作均已完成，报告已归档。</p>';
+ el("projectlist").innerHTML=projects.map((p,i)=>{
+  const rate=pct(doneCount(p),p.total);
+  const state=doneCount(p)===p.total?"已完成":p.blocked&&!checked.has(p.tasks[0])?"受阻":"进行中";
+  return '<button class="project" data-project="'+i+'" aria-pressed="'+(i===index)+'"><span>'+p.name+'</span><span class="track"><i style="width:'+rate+'"></i></span><span>'+rate+'</span><span class="date">'+p.due+'</span><span class="tag '+(state==="受阻"?"warn":"")+'">'+state+'</span></button>';
+ }).join("");
+ const focus=index===-1?(projects.find(p=>p.blocked&&!checked.has(p.tasks[0]))||projects[0]):list[0];
+ el("milestone").innerHTML='<b>阶段节点</b>'+focus.name+' · '+focus.phase+'　'+doneCount(focus)+' / '+focus.total+' 项任务已完成';
+ const files=list.flatMap(p=>p.files.map(f=>[...f,p.name])).sort((a,b)=>b[2].localeCompare(a[2]));
+ el("fileCount").textContent=files.length+" 份资料 · 按更新日期排列";
+ el("files").innerHTML=files.map(([ext,name,day,p])=>'<div class="line file"><i>'+ext+'</i><span>'+name+'</span><small>'+p+'</small><em>'+day+'</em></div>').join("");
+ const delivered=list.flatMap(p=>p.accepted);
+ const target=sum(list.map(p=>p.goal));
+ const rate=pct(delivered.length,target);
+ const granted=checked.has(projects[2].tasks[0]);
+ const lessons=["原型走查提前发现了两处输入提示缺失。","现有样本以熟练用户为主。","权限确认排在清单编制之后，影响了试迁移。","统一指标定义后，季度报告按时归档。"];
+ const insight=index===-1?"指标定义提前统一，季度报告按时归档。权限确认较晚，拖慢了迁移。":lessons[index];
+ const advice=index===-1||index===2?(granted?"迁移权限已确认，可安排小批量试迁移。":"先确认知识库目录权限，再安排试迁移。"):list[0].next;
+ el("outcome").innerHTML='<div class="review"><div class="ring" style="--progress:'+rate+'"><b>'+rate+'</b></div><div><strong>目标达成率</strong><p>已验收 '+delivered.length+' 项，共计划 '+target+' 项</p><p class="next">尚待验收 '+(target-delivered.length)+' 项</p></div></div>'+
+  '<div class="note"><b>已交付</b>'+delivered.join("、")+'</div><div class="note"><b>本月回顾</b>'+insight+'</div><div class="note"><b>下一步</b>'+advice+'</div>';
+}
+el("scope").onchange=draw;
+el("tasks").onchange=e=>{
+ const input=e.target;
+ const i=Array.from(el("tasks").querySelectorAll("input")).indexOf(input);
+ if(input.checked)checked.add(input.value);else checked.delete(input.value);
+ draw();el("tasks").querySelectorAll("input")[i].focus({preventScroll:true});
+};
+el("projectlist").onclick=e=>{
+ const btn=e.target.closest("button");
+ if(!btn)return;
+ const idx=btn.dataset.project;
+ el("scope").value=el("scope").value===idx?"-1":idx;
+ draw();el("projectlist").children[Number(idx)].focus({preventScroll:true});
+};
+el("reset").onclick=()=>{checked.clear();el("scope").value="-1";draw()};
+draw();
+</script></body></html>

@@ -1,0 +1,12 @@
+Use case: stylized-concept
+Asset type: 16:9 website hero background and animated infographic base
+Input images: Image 1 is a layout, material, and mood reference only; do not copy its brands, text, products, or exact artwork.
+Primary request: create a dramatically more futuristic, high-detail three-stage photonic chip ecosystem visual. Three large vertical armored HUD modules arranged left-to-right, linked by luminous energy-transfer conduits and a wide return-feedback arc across the bottom.
+Scene/backdrop: near-black aerospace interface environment with layered circuit-board traces, microscopic silicon lattice, subtle telemetry grids, floating particles, thin holographic rings, and deep dimensional parallax.
+Subject: left module in electric cyan contains an advanced photonic integrated circuit with glowing waveguides and micro-ring resonators; center module in amber-gold contains a precision semiconductor photonics fab core with wafer, robotic manufacturing cells and cleanroom geometry; right module in laser red contains a rugged next-generation optical sensing terminal with spectral scan aperture and neural sensing array. Each object should appear premium, physically plausible, intricate, and engineered—not toy-like.
+Style/medium: cinematic hard-surface 3D render mixed with premium sci-fi HUD infographic; dense technical detailing, machined titanium, black ceramic, carbon fiber, etched glass, nanostructures, ray-traced reflections, controlled bloom.
+Composition/framing: symmetrical wide 16:9 layout, three equal monumental modules, generous top header zone and small label zones inside each panel, clear directional flow left to right, bottom feedback loop, strong depth and hierarchy, suitable for full-bleed web hero.
+Lighting/mood: black void, crisp rim lighting, cyan/gold/red emissive accents, volumetric light shafts, energetic yet controlled, ultra-premium technology presentation.
+Color palette: obsidian black, gunmetal, electric cyan, amber gold, laser red, small white highlights.
+Constraints: NO readable text, NO letters, NO numbers, NO logos, NO watermarks, NO company marks, no people, no clutter over label zones. Preserve the three-column strategic ecosystem structure and bottom return loop concept from the reference while making every visual element original and substantially more sophisticated.
+Avoid: flat vector art, simple rounded cards, cartoon style, generic motherboard close-up, overexposed neon, illegible pseudo-text, duplicate objects, warped geometry.

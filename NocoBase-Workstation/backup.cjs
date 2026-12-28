@@ -1,0 +1,15 @@
+const path=require('node:path'),cp=require('node:child_process'),fs=require('node:fs');
+process.chdir(__dirname);
+const pg='D:/PostgreSQL/18/bin/';
+const target=path.resolve('private','backups',new Date().toISOString().replace(/[:.]/g,'-'));
+const db=fs.readFileSync('workbench/.env','utf8').match(/^DB_PASSWORD=(.+)$/m)[1].trim();
+fs.mkdirSync(target,{recursive:true});
+const dump=path.join(target,'workbench.dump');
+cp.execFileSync(pg+'pg_dump.exe',['--format=custom','--no-owner','-h','127.0.0.1','-p','15432','-U','workbench','--file',dump,'workbench'],{env:{...process.env,PGPASSWORD:db},stdio:'inherit',windowsHide:true});
+const list=cp.execFileSync(pg+'pg_restore.exe',['-l',dump],{encoding:'utf8',windowsHide:true});
+for(const table of ['wProjects','wTasks','wResults','wFiles','wNotes'])if(!list.includes(table))throw Error('Missing '+table);
+fs.cpSync('workbench/storage/uploads',path.join(target,'uploads'),{recursive:true});
+fs.copyFileSync('workbench/.env',path.join(target,'runtime.env'));
+fs.copyFileSync('workbench/yarn.lock',path.join(target,'yarn.lock'));
+fs.writeFileSync(path.join(target,'manifest.json'),JSON.stringify({date:new Date(),version:'2.2.66',database:'PostgreSQL 18',dumpBytes:fs.statSync(dump).size},null,2));
+console.log('Backup saved:',target);

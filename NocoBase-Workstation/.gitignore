@@ -1,0 +1,11 @@
+tools/
+workbench/
+private/
+pgdata/
+logs/
+backups/
+*.log
+*.pid
+*.tmp
+test-artifacts/
+tsconfig.paths.json

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">REVOLUTION photonic sensing solutions</title>
+  <desc id="desc">TDALS Sensor、CW Laser、NDIR Sensor 三阶段，以高速能量流和 Total Solution 回路连接</desc>
+  <defs>
+    <filter id="glow-cyan" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/><feFlood flood-color="#00c8ff"/><feComposite in2="blur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-gold" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/><feFlood flood-color="#ffc33a"/><feComposite in2="blur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/><feFlood flood-color="#ff392f"/><feComposite in2="blur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="scan-cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#00d9ff" stop-opacity="0"/><stop offset=".5" stop-color="#66ecff" stop-opacity=".32"/><stop offset="1" stop-color="#00d9ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffc13d" stop-opacity="0"/><stop offset=".5" stop-color="#ffe6a1" stop-opacity=".25"/><stop offset="1" stop-color="#ffc13d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan-red" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ff302a" stop-opacity="0"/><stop offset=".5" stop-color="#ff8c86" stop-opacity=".28"/><stop offset="1" stop-color="#ff302a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="feedback" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#13cfff"/><stop offset=".5" stop-color="#ffc238"/><stop offset="1" stop-color="#ff352e"/>
+    </linearGradient>
+    <clipPath id="clip-left"><path d="M93 95H493L536 133V709L488 758H90L53 715V137Z"/></clipPath>
+    <clipPath id="clip-mid"><path d="M628 94H1026L1070 134V708L1027 758H628L596 718V135Z"/></clipPath>
+    <clipPath id="clip-right"><path d="M1152 94H1575L1622 135V705L1577 758H1153L1126 720V136Z"/></clipPath>
+    <style>
+      .condensed { font-family: "Arial Narrow", "Roboto Condensed", "Microsoft YaHei", sans-serif; font-weight: 800; letter-spacing: .13em; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; font-weight: 700; letter-spacing: .11em; }
+      .pulse-line { stroke-dasharray: 24 210; animation: stream 2.4s linear infinite; }
+      .return-line { stroke-dasharray: 10 18; animation: stream 4s linear infinite; }
+      .scan-a { animation: scan 4.8s ease-in-out infinite; }
+      .scan-b { animation: scan 4.8s 1.2s ease-in-out infinite; }
+      .scan-c { animation: scan 4.8s 2.4s ease-in-out infinite; }
+      .spin { transform-origin: center; transform-box: fill-box; animation: spin 12s linear infinite; }
+      .spin-reverse { transform-origin: center; transform-box: fill-box; animation: spin 8s linear infinite reverse; }
+      .blink { animation: blink 1.4s ease-in-out infinite; }
+      .blink-slow { animation: blink 3s ease-in-out infinite; }
+      @keyframes stream { to { stroke-dashoffset: -234; } }
+      @keyframes scan { 0%,100% { transform: translateY(-80px); opacity: 0; } 12%,80% { opacity: 1; } 50% { transform: translateY(560px); opacity: .82; } 51% { opacity: 0; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes blink { 0%,100% { opacity: .28; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <image href="photonic-chip-ecosystem-v2.webp" width="1672" height="941"/>
+  <rect width="1672" height="941" fill="#01040a" opacity=".06"/>
+
+  <!-- Header -->
+  <g text-anchor="middle">
+    <text x="836" y="46" class="condensed" fill="#ffd36d" font-size="27" filter="url(#glow-gold)">REVOLUTION</text>
+    <path d="M560 61H1112" stroke="#dff8ff" stroke-opacity=".16"/>
+    <path d="M733 61H939" stroke="url(#feedback)" stroke-width="2" filter="url(#glow-gold)"/>
+  </g>
+
+  <!-- Panel labels -->
+  <g text-anchor="middle">
+    <text x="294" y="176" class="condensed" fill="#69dcff" font-size="27" filter="url(#glow-cyan)">TDALS Sensor</text>
+    <text x="836" y="176" class="condensed" fill="#ffd36d" font-size="27" filter="url(#glow-gold)">CW Laser</text>
+    <text x="1371" y="176" class="condensed" fill="#ff6c64" font-size="27" filter="url(#glow-red)">NDIR Sensor</text>
+    <text x="294" y="660" class="condensed" fill="#9edfff" font-size="20">CH4 / CO / CO2 / O2</text>
+    <text x="836" y="660" class="condensed" fill="#ffe6a3" font-size="18">70mW / 100mW / 200mW / 400mW</text>
+    <text x="1371" y="660" class="condensed" fill="#ffaaa5" font-size="20">CH4 / CO / CO2 / R290</text>
+  </g>
+
+  <!-- Scanning beams inside the three armored modules -->
+  <g clip-path="url(#clip-left)" style="mix-blend-mode:screen">
+    <rect class="scan-a" x="60" y="145" width="470" height="62" fill="url(#scan-cyan)"/>
+  </g>
+  <g clip-path="url(#clip-mid)" style="mix-blend-mode:screen">
+    <rect class="scan-b" x="600" y="145" width="466" height="62" fill="url(#scan-gold)"/>
+  </g>
+  <g clip-path="url(#clip-right)" style="mix-blend-mode:screen">
+    <rect class="scan-c" x="1128" y="145" width="492" height="62" fill="url(#scan-red)"/>
+  </g>
+
+  <!-- Inter-module data streams -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M525 423H617" stroke="#1fcfff" stroke-opacity=".25" stroke-width="9"/>
+    <path d="M525 423H617" class="pulse-line" stroke="#aaf3ff" stroke-width="4" filter="url(#glow-cyan)"/>
+    <path d="M1060 423H1140" stroke="#ffad31" stroke-opacity=".25" stroke-width="9"/>
+    <path d="M1060 423H1140" class="pulse-line" stroke="#fff0ae" stroke-width="4" filter="url(#glow-gold)" style="animation-delay:-1.2s"/>
+  </g>
+  <g fill="#fff">
+    <circle r="5" filter="url(#glow-cyan)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M525 423H617"/></circle>
+    <circle r="5" filter="url(#glow-gold)"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite" path="M1060 423H1140"/></circle>
+  </g>
+
+  <!-- Rotating inspection reticles -->
+  <g fill="none" stroke-width="1.5" opacity=".72">
+    <g class="spin" stroke="#4be4ff" filter="url(#glow-cyan)">
+      <circle cx="292" cy="395" r="116" stroke-dasharray="18 13"/><circle cx="292" cy="395" r="126" stroke-dasharray="3 18"/>
+    </g>
+    <g class="spin-reverse" stroke="#ffd15a" filter="url(#glow-gold)">
+      <circle cx="836" cy="465" r="116" stroke-dasharray="22 15"/><circle cx="836" cy="465" r="127" stroke-dasharray="3 20"/>
+    </g>
+    <g class="spin" stroke="#ff534b" filter="url(#glow-red)">
+      <circle cx="1372" cy="454" r="113" stroke-dasharray="20 14"/><circle cx="1372" cy="454" r="124" stroke-dasharray="3 19"/>
+    </g>
+  </g>
+
+  <!-- Telemetry ticks -->
+  <g class="blink-slow" fill="#66e7ff">
+    <rect x="98" y="126" width="28" height="3"/><rect x="132" y="126" width="9" height="3"/><rect x="147" y="126" width="9" height="3"/>
+  </g>
+  <g class="blink" fill="#ffd361">
+    <rect x="640" y="126" width="28" height="3"/><rect x="674" y="126" width="9" height="3"/><rect x="689" y="126" width="9" height="3"/>
+  </g>
+  <g class="blink-slow" fill="#ff5f57" style="animation-delay:-1.4s">
+    <rect x="1165" y="126" width="28" height="3"/><rect x="1199" y="126" width="9" height="3"/><rect x="1214" y="126" width="9" height="3"/>
+  </g>
+
+  <!-- Bottom closed-loop feedback overlay -->
+  <path d="M1461 763C1452 858 1286 886 1120 887H554C385 887 224 856 213 763" fill="none" stroke="#ff612e" stroke-opacity=".25" stroke-width="14" filter="url(#glow-red)"/>
+  <path d="M1461 763C1452 858 1286 886 1120 887H554C385 887 224 856 213 763" class="return-line" fill="none" stroke="url(#feedback)" stroke-width="4" filter="url(#glow-gold)"/>
+  <g fill="#fff" filter="url(#glow-red)">
+    <circle r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M1461 763C1452 858 1286 886 1120 887H554C385 887 224 856 213 763"/></circle>
+    <circle r="4"><animateMotion begin="-2s" dur="4s" repeatCount="indefinite" path="M1461 763C1452 858 1286 886 1120 887H554C385 887 224 856 213 763"/></circle>
+  </g>
+  <g text-anchor="middle">
+    <rect x="607" y="855" width="458" height="42" rx="21" fill="#02060c" fill-opacity=".8" stroke="#ffb13c" stroke-opacity=".36"/>
+    <text x="836" y="882" class="condensed" fill="#ffd36d" font-size="27" filter="url(#glow-gold)">Total Solution</text>
+  </g>
+</svg>
