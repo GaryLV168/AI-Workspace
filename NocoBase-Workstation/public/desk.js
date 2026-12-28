@@ -34,7 +34,9 @@ const monday=()=>day(-((new Date().getDay()+6)%7));
 const month=()=>day().slice(0,7);
 const percentage=(a,b)=>b?Math.round(100*a/b):0;
 const group=(rows,key)=>{const m=new Map;for(const r of rows){const k=r[key]||'其他';m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])};
-let token=sessionStorage.getItem('work-token'),demo=false,scope='',projectTab=0,fileTab=0,folder='',data={},timer,epoch=0,currentList;
+// The portable preview must never read a live session or call the NocoBase API.
+const offline=location.protocol==='file:'||document.documentElement.hasAttribute('data-preview');
+let token=offline?null:sessionStorage.getItem('work-token'),demo=false,scope='',projectTab=0,fileTab=0,folder='',data={},timer,epoch=0,currentList;
 const db=key=>data[key]||[];
 const scoped=key=>db(key).filter(r=>!scope||String(key==='wProjects'?r.id:r.project)===scope);
 const related=(k,id)=>db(k).filter(x=>String(x.project)===String(id));
@@ -51,6 +53,7 @@ const byDue=(a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999');
 function toast(text){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=text;timer=setTimeout(()=>$('toast').hidden=true,3600)}
 function fail(e){const node=$('modal').open&&$('modal').querySelector('.err');if(node)node.textContent=e.message;else toast(e.message)}
 async function request(route,body){
+ if(offline)throw Error('离线预览仅使用示例数据。');
  const headers={'X-Authenticator':'basic','X-Locale':'zh-CN'};
  if(token)headers.Authorization='Bearer '+token;
  const form=body instanceof FormData;
@@ -116,7 +119,7 @@ const examples=()=>{
 };
 
 function panel(cls,ic,title,k,html){
- return `<section class="panel ${cls}"><h2 class="ribbon">${btn('list:'+k,icon(ic,21)+title)}</h2><div class="rtools">${btn('list:'+k,'全部'+names[k])}${btn('new:'+k,icon('plus',14)+(k==='wFiles'?'上传':'新增'))}</div>${html}</section>`;
+ return `<section id="${cls}" class="panel ${cls}"><h2 class="ribbon">${btn('list:'+k,icon(ic,21)+title)}</h2><div class="rtools">${btn('list:'+k,'全部'+names[k])}${btn('new:'+k,icon('plus',14)+(k==='wFiles'?'上传':'新增'))}</div>${html}</section>`;
 }
 const metrics=arr=>'<div class="metrics">'+arr.map(([ic,name,v])=>`<div class="metric">${icon(ic,24)}<div><small>${name}</small><b>${v}</b></div></div>`).join('')+'</div>';
 const tabs=(arr,id,which)=>'<div class="tabs">'+arr.map((s,i)=>btn(which+':'+i,s,i===id?'on':'')).join('')+'</div>';
@@ -215,7 +218,7 @@ function results(rs,ts){
 function render(){
  const ps=scoped('wProjects'),ts=scoped('wTasks'),rs=scoped('wResults').filter(r=>r.deadline?.startsWith(month()));
  $('top').innerHTML=`<div class="lead">${btn('home','<span class="logo"></span>我的工作台','brand')}<span class="sub">${new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})}</span>${demo?badge('示例预览'):''}</div>
- <div class="tools"><select id="scope" aria-label="项目筛选">${options([['','全部项目'],...db('wProjects').map(p=>[p.id,p.title])],scope)}</select>${btn('search',icon('find',19),'icon','搜索')+btn('refresh',icon('reload',19),'icon','刷新')+btn('full',icon('full',19),'icon','全屏')+btn('settings',icon('gear',19),'icon','设置')+btn(demo?'exitDemo':'create',demo?'退出示例':icon('plus',17)+'新建','primary')}</div>`;
+ <div class="tools"><select id="scope" aria-label="项目筛选">${options([['','全部项目'],...db('wProjects').map(p=>[p.id,p.title])],scope)}</select>${btn('search',icon('find',19),'icon','搜索')+btn('refresh',icon('reload',19),'icon','刷新')+btn('full',icon('full',19),'icon','全屏')+btn('settings',icon('gear',19),'icon','设置')+btn(demo?'exitDemo':'create',demo?(offline?'重置示例':'退出示例'):icon('plus',17)+'新建','primary')}</div>`;
  $('main').innerHTML=overview(ps,ts,rs)+projects(ps)+files(scoped('wFiles'))+results(rs,ts);
  $('footer').innerHTML=`<span>${demo?'示例数据仅供体验，退出后清除':'NocoBase 2 · 本机工作空间　'+new Date().toLocaleTimeString('zh-CN')+' 已同步'}</span><span>${scope?'已筛选 '+esc(projectName(scope))+'　'+btn('home','清除筛选','text'):'点击项目行，查看关联任务、资料与成果'}</span>`;
  $('scope').onchange=e=>focusProject(e.target.value);
@@ -390,7 +393,7 @@ function calendar(d=day()){
 function settings(){
  dialog('工作台设置',`<p class="sub">${demo?'当前为本地示例，退出后清除。':'本机工作空间 · NocoBase 2.2.66'}</p>
  <div class="choice" style="margin:16px 0">${demo?'':'<a href="http://127.0.0.1:13081/admin/" target="_blank" rel="noopener">打开 NocoBase 后台 ↗</a>'}
- ${btn('info','指标与使用说明')+btn('full','切换全屏')+btn(demo?'exitDemo':'demo',demo?'退出示例':'查看示例大屏')+(demo?'':btn('logout','退出登录'))}</div>`);
+ ${btn('info','指标与使用说明')+btn('full','切换全屏')+btn(demo?'exitDemo':'demo',demo?(offline?'重置示例':'退出示例'):'查看示例大屏')+(demo?'':btn('logout','退出登录'))}</div>`);
 }
 async function action(cmd){
  const [act,k,id]=cmd.split(':');
@@ -419,6 +422,7 @@ async function action(cmd){
   case 'demo':modal.close();demo=true;scope='';data=examples();folder='';projectTab=fileTab=0;await refresh();break;
   case 'exitDemo':
    modal.close();db('wFiles').forEach(f=>{if(f.fileUrl)URL.revokeObjectURL(f.fileUrl)});
+   if(offline){await action('demo');toast('已重置示例数据');break}
    demo=false;scope='';data={};folder='';projectTab=fileTab=0;
    if(token)await refresh();else logout();break;
   case 'logout':try{await request('auth:signOut',{})}finally{logout()}break;
@@ -439,7 +443,8 @@ document.addEventListener('change',async e=>{
  }catch(err){box.checked=!box.checked;fail(err)}finally{box.disabled=false}
 });
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open&&!$('desk').hidden){e.preventDefault();list(null)}});
-if(token)refresh().catch(e=>{logout();$('authErr').textContent=e.message});else logout();
+if(offline)action('demo').catch(fail);
+else if(token)refresh().catch(e=>{logout();$('authErr').textContent=e.message});else logout();
 setInterval(()=>{
  if(token&&!demo&&!document.hidden&&!modal.open&&!document.activeElement?.matches('input,select,textarea')){
   refresh().catch(()=>toast('自动同步失败，稍后将重试'));

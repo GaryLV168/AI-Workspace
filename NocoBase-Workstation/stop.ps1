@@ -11,5 +11,6 @@ foreach($name in @('portal','nocobase')){
  if(($proc.Name -ne 'node.exe') -or !$proc.CommandLine.Contains("$base\$entry")){throw "Unexpected process: $name"}
  Stop-Process -Id $serviceId -ErrorAction Stop
 }
-& 'D:\PostgreSQL\18\bin\pg_ctl.exe' status -D "$PSScriptRoot\pgdata" *> $null
-if($LASTEXITCODE -eq 0){ & 'D:\PostgreSQL\18\bin\pg_ctl.exe' stop -w -m fast -D "$PSScriptRoot\pgdata" }
+$pg = (& "$base\tools\node_modules\node-win-x64\bin\node.exe" "$base\pg-bin.cjs").TrimEnd('\')
+& "$pg\pg_ctl.exe" status -D "$PSScriptRoot\pgdata" *> $null
+if($LASTEXITCODE -eq 0){ & "$pg\pg_ctl.exe" stop -w -m fast -D "$PSScriptRoot\pgdata" }

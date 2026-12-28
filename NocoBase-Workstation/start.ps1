@@ -2,8 +2,9 @@ param([switch]$NoOpen)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $base = (New-Object -ComObject Scripting.FileSystemObject).GetFolder($PSScriptRoot).ShortPath
-$pg = 'D:\PostgreSQL\18\bin'
 $node = "$base\tools\node_modules\node-win-x64\bin\node.exe"
+if(!(Test-Path $node) -or !(Test-Path 'pgdata/PG_VERSION')){throw 'Run install.ps1 first.'}
+$pg = (& $node "$base\pg-bin.cjs").TrimEnd('\')
 $env:Path = "$base\tools\node_modules\node-win-x64\bin;$base\tools\node_modules\.bin;$pg;$env:Path"
 $env:NODE_OPTIONS = '--preserve-symlinks --preserve-symlinks-main'
 function Test-LocalWeb([string]$url,[string]$pattern) {
@@ -16,7 +17,8 @@ function Test-LocalWeb([string]$url,[string]$pattern) {
 }
 function Start-DeskProcess([string]$name,[string[]]$paramsList,[string]$url,[string]$pattern) {
   if(Test-LocalWeb $url $pattern){return}
-  $p = Start-Process -FilePath $node -ArgumentList $paramsList -WorkingDirectory $base -PassThru -WindowStyle Hidden -RedirectStandardOutput "$base\logs\$name.log" -RedirectStandardError "$base\logs\$name.err.log"
+  $quoted = $paramsList | ForEach-Object { '"'+$_+'"' }
+  $p = Start-Process -FilePath $node -ArgumentList $quoted -WorkingDirectory $base -PassThru -WindowStyle Hidden -RedirectStandardOutput "$base\logs\$name.log" -RedirectStandardError "$base\logs\$name.err.log"
   Set-Content -LiteralPath "logs/$name.pid" -Value $p.Id -Encoding ascii
   for($i=0;$i -lt 120;$i++){
     Start-Sleep -Milliseconds 800

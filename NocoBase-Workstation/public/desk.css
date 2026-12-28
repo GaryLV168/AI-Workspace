@@ -130,3 +130,10 @@ label{display:grid;font-size:13px;font-weight:600;gap:6px;min-width:0}label inpu
 @media(min-width:1130px){.table,.folderList,.review{min-width:0}.tr.file .grow{display:flex;justify-content:flex-start;min-width:0}}
 @media(max-width:1129px){.tr.file .grow{display:flex;justify-content:flex-start;min-width:0}}
 @media(max-width:750px){.form select,input,textarea{font-size:16px}}
+.jump{display:none}
+@media(max-width:1129px){
+ .jump{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 10px;gap:4px;margin-bottom:10px}
+ .jump a{background:white;text-align:center;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px;border-bottom:3px solid #387f4b;padding:9px 0}
+ .jump a:nth-child(2){border-color:#279d8c}.jump a:nth-child(3){border-color:#9279b1}.jump a:nth-child(4){border-color:#c5a133}
+ .panel{scroll-margin-top:76px}
+}

@@ -1,6 +1,6 @@
 const path=require('node:path'),cp=require('node:child_process'),fs=require('node:fs');
 process.chdir(__dirname);
-const pg='D:/PostgreSQL/18/bin/';
+const pg=require('./pg-bin.cjs');
 const target=path.resolve('private','backups',new Date().toISOString().replace(/[:.]/g,'-'));
 const db=fs.readFileSync('workbench/.env','utf8').match(/^DB_PASSWORD=(.+)$/m)[1].trim();
 fs.mkdirSync(target,{recursive:true});

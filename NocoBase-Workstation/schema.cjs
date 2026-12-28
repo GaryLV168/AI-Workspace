@@ -11,7 +11,7 @@ async function api(route,body) {
   return json.data;
 }
 async function login(){
- const password=fs.readFileSync(path.join(__dirname,'workbench/.env'),'utf8').match(/^INIT_ROOT_PASSWORD=(.+)$/m)[1].trim();
+ const password=process.env.WORKSTATION_OWNER_PASSWORD||fs.readFileSync(path.join(__dirname,'workbench/.env'),'utf8').match(/^INIT_ROOT_PASSWORD=(.+)$/m)[1].trim();
  const result=await api('auth:signIn',{account:'owner',password});
  token=result.token;
  if(!token)throw Error('Login failed');
@@ -25,6 +25,38 @@ const schema={
  wNotes:['工作台 · 笔记','title 笔记标题','project 关联项目 bigInt','detail 正文 text','deadline 记录日期']
 };
 const component={string:['input','Input'],text:['textarea','Input.TextArea'],bigInt:['integer','InputNumber'],double:['number','InputNumber']};
+async function configureDesktop(){
+ const settings=await api('systemSettings:get');
+ if(settings.id&&['NocoBase','我的工作台'].includes(settings.title)){
+  await api('systemSettings:update?filterByTk='+settings.id,{
+   title:'我的工作台',appLang:'zh-CN',enabledLanguages:['zh-CN','en-US'],showLogoOnly:false,allowSignUp:false
+  });
+ }
+ const basic=(await api('authenticators:list')).find(a=>a.name==='basic');
+ if(basic?.options?.public?.allowSignUp){
+  await api('authenticators:update?filterByTk='+basic.id,{
+   enabled:true,options:{...basic.options,public:{...basic.options.public,allowSignUp:false}}
+  });
+ }
+ const url='http://127.0.0.1:13080/';
+ const routes=await api('desktopRoutes:list?pageSize=500');
+ if(!routes.some(r=>r.type==='link'&&r.options?.href===url)){
+  await api('desktopRoutes:create',{type:'link',title:'我的工作台',icon:'DashboardOutlined',
+   options:{href:url,openInNewWindow:true,params:[]},hideInMenu:false,hidden:false});
+ }
+ if(routes.some(r=>r.schemaUid==='wkpage2v1'))return;
+ const block=(component,uid,properties)=>({type:'void','x-component':component,'x-uid':uid,properties});
+ const iframe={...block('Iframe','wkframe2v1'),'x-settings':'blockSettings:iframe',
+  'x-decorator':'BlockItem','x-decorator-props':{name:'iframe'},
+  'x-component-props':{url,mode:'url',height:'calc(100vh - 110px)'}};
+ const col={...block('Grid.Col','wkcol2v1',{iframe}),'x-component-props':{span:24}};
+ const row=block('Grid.Row','wkrow2v1',{col});
+ const wbtab={...block('Grid','wktab2v1',{row}),'x-initializer':'page:addBlock','x-async':true};
+ await api('uiSchemas:insert',block('Page','wkpage2v1',{wbtab}));
+ await api('desktopRoutes:create',{type:'page',title:'工作总览',schemaUid:'wkpage2v1',
+  menuSchemaUid:'wkmenu2v1',sort:0,icon:'HomeOutlined',enableTabs:false,enableHeader:false,displayTitle:false,
+  children:[{type:'tabs',schemaUid:'wktab2v1',tabSchemaName:'wbtab',hidden:true}]});
+}
 async function configure(){
  await login();
  const data=await api('collections:list?pageSize=500');
@@ -41,6 +73,8 @@ async function configure(){
   if(!Array.isArray(rows))throw Error('Invalid response '+name);
   console.log(name+' ready');
  }
+ await configureDesktop();
+ console.log('NocoBase desktop ready');
 }
 module.exports={api,login,configure,schema};
 if(require.main===module)configure().catch(err=>{console.error(err.message);process.exitCode=1});

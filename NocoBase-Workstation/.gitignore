@@ -1,5 +1,11 @@
-tools/
-workbench/
+/tools/
+/workbench/
+/storage/
+/node_modules/
+.env
+.env.*
+*.dump
+*.env
 private/
 pgdata/
 logs/

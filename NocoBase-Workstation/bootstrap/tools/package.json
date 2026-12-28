@@ -1,0 +1,10 @@
+{
+  "name": "nocobase-workstation-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "create-nocobase-app": "2.2.66",
+    "node-win-x64": "22.24.0",
+    "yarn": "1.22.22"
+  }
+}
